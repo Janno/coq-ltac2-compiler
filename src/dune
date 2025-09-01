@@ -1,6 +1,10 @@
+(coq.theory
+ (name Ltac2Compiler) ; logical path of this library
+ (theories Ltac2))
+
 (library
  (name ltac2_compiler)
- (public_name coq.ltac2-compiler)
+ (public_name coq-ltac2-compiler.plugin)
  (synopsis "Ltac2 compiler using OCaml")
  (libraries coq-core.plugins.ltac2)
  (flags :standard -w -40))

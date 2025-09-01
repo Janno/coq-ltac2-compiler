@@ -1115,7 +1115,7 @@ let include_dirs () =
   let core = List.map (fun x -> Filename.concat rocq x)
       [ "kernel"; "engine"; "plugins/ltac2" ]
   in
-  let self = Findlib.package_directory "coq-ltac2-compiler" in
+  let self = Findlib.package_directory "coq-ltac2-compiler.plugin" in
   self :: core
 
 let call_compiler fml =
@@ -1126,7 +1126,7 @@ let call_compiler fml =
   remove fo;
   let initial_args =
     if Dynlink.is_native then
-      ["opt"; "-shared"]
+      ["opt"; "-shared"; "-g"]
     else
       ["ocamlc"; "-c"]
   in
